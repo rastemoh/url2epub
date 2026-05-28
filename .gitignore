@@ -1,0 +1,14 @@
+# Build artifacts
+/dist/
+/url2epub
+/url2epub-*
+
+# Go
+*.test
+*.out
+coverage.out
+
+# Editor
+.vscode/
+.idea/
+*.swp
