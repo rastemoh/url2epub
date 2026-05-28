@@ -58,6 +58,8 @@ The tool only produces files locally. To get them on your device:
   produce empty or poor extractions.
 - No login/cookie handling — paywalled or auth-gated content will fail.
 - One article at a time. No multi-page stitching, no library index.
+- Article publication date is extracted but not written to EPUB metadata.
+- `data:` URI and SVG images are dropped, not embedded.
 
 ## Development
 
