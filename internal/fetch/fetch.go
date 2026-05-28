@@ -15,6 +15,9 @@ import (
 // UserAgent is sent on every request. Many sites reject the default Go UA.
 const UserAgent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 url2epub/1.0"
 
+// maxBodyBytes is the limit for response body size (25 MB) to prevent OOM attacks.
+const maxBodyBytes = 25 * 1024 * 1024
+
 // Result is the outcome of a successful fetch.
 type Result struct {
 	HTML     string
@@ -59,9 +62,12 @@ func Get(url string) (Result, error) {
 	if err != nil {
 		return Result{}, fmt.Errorf("charset reader: %w", err)
 	}
-	body, err := io.ReadAll(reader)
+	body, err := io.ReadAll(io.LimitReader(reader, maxBodyBytes+1))
 	if err != nil {
 		return Result{}, fmt.Errorf("read body: %w", err)
+	}
+	if len(body) > maxBodyBytes {
+		return Result{}, fmt.Errorf("response body too large (>%d bytes)", maxBodyBytes)
 	}
 	return Result{HTML: string(body), FinalURL: resp.Request.URL.String()}, nil
 }

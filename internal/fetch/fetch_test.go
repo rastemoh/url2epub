@@ -83,3 +83,20 @@ func TestGet_FollowsRedirect(t *testing.T) {
 		t.Errorf("FinalURL = %q, want %q", res.FinalURL, final.URL)
 	}
 }
+
+func TestGet_RejectsOversizedBody(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/html")
+		// Write 30 MB, well above the 25 MB cap.
+		chunk := make([]byte, 1024*1024)
+		for i := 0; i < 30; i++ {
+			_, _ = w.Write(chunk)
+		}
+	}))
+	defer srv.Close()
+
+	_, err := Get(srv.URL)
+	if err == nil || !strings.Contains(err.Error(), "too large") {
+		t.Errorf("err = %v, want 'too large' error", err)
+	}
+}
