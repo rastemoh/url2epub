@@ -110,7 +110,7 @@ func convertOne(rawURL string, o opts) int {
 	out, err := epub.Build(article, imgs)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "%s: epub: %v\n", rawURL, err)
-		return codeExtraction
+		return codeWrite
 	}
 
 	base := slug.Make(article.Title)
