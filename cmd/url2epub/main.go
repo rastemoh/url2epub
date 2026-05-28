@@ -1,7 +1,6 @@
 package main
 
 import (
-	"errors"
 	"flag"
 	"fmt"
 	"net/url"
@@ -89,9 +88,6 @@ func convertOne(rawURL string, o opts) int {
 	article, err := extract.FromHTML(fres.HTML, fres.FinalURL)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "%s: extract: %v\n", rawURL, err)
-		if errors.Is(err, extract.ErrNoContent) {
-			return codeExtraction
-		}
 		return codeExtraction
 	}
 
